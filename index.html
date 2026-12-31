@@ -3527,7 +3527,7 @@ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 
             [data-aid="BACKGROUND_IMAGE_RENDERED"] {
                 transform-origin: center;
-                transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.04);
+                transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.1);
                 will-change: transform;
             }
 
@@ -3556,7 +3556,7 @@ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 
                         var rect = image.getBoundingClientRect();
                         var distanceFromCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
-                        var offset = Math.max(-24, Math.min(24, distanceFromCenter * -0.08));
+                        var offset = Math.max(-40, Math.min(40, distanceFromCenter * -0.16));
                         image.style.setProperty('--parallax-y', offset.toFixed(2) + 'px');
                     }
 
