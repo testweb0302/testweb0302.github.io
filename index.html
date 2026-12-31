@@ -3524,7 +3524,61 @@ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
                 from { transform: translateX(100vw); }
                 to { transform: translateX(-100%); }
             }
+
+            [data-aid="BACKGROUND_IMAGE_RENDERED"] {
+                transform-origin: center;
+                transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.04);
+                will-change: transform;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                [data-aid="BACKGROUND_IMAGE_RENDERED"] {
+                    transform: none;
+                    will-change: auto;
+                }
+            }
         </style>
+        <script>
+            (function () {
+                function initializeParallax() {
+                    var image = document.querySelector('[data-aid="BACKGROUND_IMAGE_RENDERED"]');
+                    if (!image) return;
+
+                    var frameRequested = false;
+
+                    function updateParallax() {
+                        frameRequested = false;
+                        if (!window.matchMedia('(min-width: 768px)').matches ||
+                            window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                            image.style.removeProperty('--parallax-y');
+                            return;
+                        }
+
+                        var rect = image.getBoundingClientRect();
+                        var distanceFromCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
+                        var offset = Math.max(-24, Math.min(24, distanceFromCenter * -0.08));
+                        image.style.setProperty('--parallax-y', offset.toFixed(2) + 'px');
+                    }
+
+                    function requestUpdate() {
+                        if (!frameRequested) {
+                            frameRequested = true;
+                            window.requestAnimationFrame(updateParallax);
+                        }
+                    }
+
+                    window.addEventListener('scroll', requestUpdate, { passive: true });
+                    window.addEventListener('resize', requestUpdate);
+                    updateParallax();
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initializeParallax);
+                } else {
+                    initializeParallax();
+                }
+            })();
+        </script>
         </head>
         <body class="x  x-fonts-righteous">
             <div class="scroll-banner" aria-label="&lt;&lt;&lt;&mdash; &mdash; DILLARD M LLC FRAGRANCES &mdash;&mdash;&mdash;&gt;&gt;&gt;">
